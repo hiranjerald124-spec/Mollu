@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mollu's Birthday Surprise</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        #slideshow { display: none; }
+        #cake-blowing { display: none; }
+        #gift-game { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Mollu's Birthday Surprise!</h1>
+    <div id="unlock-password">
+        <label for="password">Enter Password:</label>
+        <input type="password" id="password">
+        <button onclick="unlockFeatures()">Unlock</button>
+        <p id="unlock-message" style="color: red;"></p>
+    </div>
+    <div id="slideshow">
+        <h2>Photo Slideshow</h2>
+        <img id="slideshow-image" src="img1.jpg" alt="Mollu's Birthday 1" />
+        <button onclick="nextImage()">Next</button>
+    </div>
+    <div id="cake-blowing">
+        <h2>Blow the Cake!</h2>
+        <button onclick="blowOutCandle()">Blow out the candle!</button>
+        <p id="candle-message"></p>
+    </div>
+    <div id="gift-game">
+        <h2>Gift Game</h2>
+        <button onclick="pickGift()">Pick a Gift!</button>
+        <p id="gift-message"></p>
+    </div>
+    <script>
+        let currentImage = 0;
+        const images = ['img1.jpg', 'img2.jpg', 'img3.jpg'];
+
+        function unlockFeatures() {
+            const password = document.getElementById('password').value;
+            if (password === 'Mollu2026') {
+                document.getElementById('unlock-message').innerText = 'Access granted!';
+                document.getElementById('slideshow').style.display = 'block';
+                document.getElementById('cake-blowing').style.display = 'block';
+                document.getElementById('gift-game').style.display = 'block';
+                document.getElementById('unlock-password').style.display = 'none';
+            } else {
+                document.getElementById('unlock-message').innerText = 'Incorrect password, try again!';
+            }
+        }
+
+        function nextImage() {
+            currentImage = (currentImage + 1) % images.length;
+            document.getElementById('slideshow-image').src = images[currentImage];
+        }
+
+        function blowOutCandle() {
+            document.getElementById('candle-message').innerText = 'Happy Birthday, Mollu! 🎉';
+        }
+
+        function pickGift() {
+            const gifts = ['Toy', 'Book', 'Gift Card'];
+            const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+            document.getElementById('gift-message').innerText = 'You picked: ' + randomGift;
+        }
+    </script>
+</body>
+</html>
